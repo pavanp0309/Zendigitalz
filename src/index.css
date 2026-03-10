@@ -1,0 +1,374 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Obsidian Theme (Default) */
+    --background: 0 0% 2%;
+    --foreground: 0 0% 95%;
+
+    --card: 0 0% 5%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 0 0% 5%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 0 0% 95%;
+    --primary-foreground: 0 0% 2%;
+
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 0 0% 80%;
+
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 55%;
+
+    --accent: 217 100% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --ring: 217 100% 60%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens */
+    --glass-bg: 0 0% 100% / 0.05;
+    --glass-border: 0 0% 100% / 0.1;
+    --glass-blur: 24px;
+    --glow-color: 217 100% 60%;
+    --grain-opacity: 0.03;
+
+    /* Background system tokens */
+    --background-primary: var(--background);
+    --background-secondary: 0 0% 5%;
+    --background-elevated: 0 0% 10%;
+    --background-glass: var(--glass-bg);
+    --background-ambient: 0 0% 0% / 0.2;
+
+    /* Animated gradient control */
+    --animated-gradient: none;
+
+    /* Font families */
+    --font-sans: 'Inter', system-ui, sans-serif;
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-grotesk: 'Space Grotesk', system-ui, sans-serif;
+    --font-display: var(--font-sans);
+
+    --sidebar-background: 0 0% 5%;
+    --sidebar-foreground: 0 0% 90%;
+    --sidebar-primary: 0 0% 95%;
+    --sidebar-primary-foreground: 0 0% 2%;
+    --sidebar-accent: 0 0% 10%;
+    --sidebar-accent-foreground: 0 0% 90%;
+    --sidebar-border: 0 0% 15%;
+    --sidebar-ring: 217 100% 60%;
+  }
+
+  /* Theme: Midnight Blue */
+  [data-theme="midnight"] {
+    --background: 220 50% 3%;
+    --card: 220 50% 6%;
+    --secondary: 220 40% 10%;
+    --muted: 220 30% 12%;
+    --border: 220 30% 15%;
+    --input: 220 30% 15%;
+  }
+
+  /* Theme: Emerald Black */
+  [data-theme="emerald"] {
+    --background: 160 40% 2%;
+    --card: 160 40% 5%;
+    --secondary: 160 30% 8%;
+    --muted: 160 20% 10%;
+    --border: 160 20% 14%;
+    --input: 160 20% 14%;
+  }
+
+  /* Theme: Graphite */
+  [data-theme="graphite"] {
+    --background: 220 10% 8%;
+    --card: 220 10% 11%;
+    --secondary: 220 8% 15%;
+    --muted: 220 6% 18%;
+    --border: 220 6% 22%;
+    --input: 220 6% 22%;
+  }
+
+  /* Theme: Warm Ivory */
+  [data-theme="ivory"] {
+    --background: 40 30% 95%;
+    --foreground: 40 10% 10%;
+    --card: 40 25% 92%;
+    --card-foreground: 40 10% 10%;
+    --primary: 40 10% 10%;
+    --primary-foreground: 40 30% 95%;
+    --secondary: 40 20% 88%;
+    --secondary-foreground: 40 10% 20%;
+    --muted: 40 15% 85%;
+    --muted-foreground: 40 10% 40%;
+    --border: 40 15% 82%;
+    --input: 40 15% 82%;
+    --glass-bg: 40 10% 10% / 0.05;
+    --glass-border: 40 10% 10% / 0.1;
+  }
+
+  /* Theme: Deep Gradient Mode */
+  [data-theme="deep-gradient"] {
+    --background: 230 30% 5%;
+    --secondary: 230 30% 7%;
+    --muted: 230 25% 10%;
+    --border: 230 25% 12%;
+    --input: 230 25% 12%;
+    /* animated gradient when this theme is enabled */
+    --animated-gradient: linear-gradient(135deg, hsl(var(--accent)/0.4), hsl(var(--background-secondary)/0.4));
+  }
+
+  /* Theme: Subtle Aurora Mode */
+  [data-theme="aurora"] {
+    --background: 280 20% 8%;
+    --secondary: 280 20% 10%;
+    --muted: 280 15% 12%;
+    --border: 280 15% 15%;
+    --input: 280 15% 15%;
+    --animated-gradient: linear-gradient(120deg, hsl(270 60% 40% / 0.3), hsl(180 60% 40% / 0.3), hsl(340 60% 40% / 0.3));
+  }
+
+  /* Accent colors */
+  [data-accent="blue"] { --accent: 217 100% 60%; --ring: 217 100% 60%; --glow-color: 217 100% 60%; }
+  [data-accent="silver"] { --accent: 0 0% 75%; --ring: 0 0% 75%; --glow-color: 0 0% 75%; }
+  [data-accent="violet"] { --accent: 270 80% 65%; --ring: 270 80% 65%; --glow-color: 270 80% 65%; }
+  [data-accent="pink"] { --accent: 330 100% 60%; --ring: 330 100% 60%; --glow-color: 330 100% 60%; }
+  [data-accent="lime"] { --accent: 80 100% 50%; --ring: 80 100% 50%; --glow-color: 80 100% 50%; }
+  [data-accent="gold"] { --accent: 50 70% 60%; --ring: 50 70% 60%; --glow-color: 50 70% 60%; }
+  [data-accent="crimson"] { --accent: 0 78% 55%; --ring: 0 78% 55%; --glow-color: 0 78% 55%; }
+
+  /* Surface styles */
+  [data-surface="flat"] {
+    --card: var(--background-primary);
+    --card-foreground: var(--foreground);
+    --glass-bg: 0 0% 100% / 0;
+    --glass-border: 0 0% 100% / 0;
+  }
+  [data-surface="glass"] {
+    --glass-bg: 0 0% 100% / 0.08;
+    --glass-border: 0 0% 100% / 0.12;
+    --glass-blur: 40px;
+  }
+  [data-surface="elevated"] {
+    --card: 0 0% 7%;
+    --card-foreground: var(--foreground);
+    --shadow-level: 0 40px 100px -20px rgba(0,0,0,0.5);
+  }
+  [data-surface="gradient"] {
+    --card: hsl(var(--accent) / 0.1);
+    --card-foreground: var(--foreground);
+  }
+
+  /* Cursor styles dispatched via JS */
+  [data-cursor="dot"] {}
+  [data-cursor="magnetic"] {}
+  [data-cursor="invert"] {}
+  [data-cursor="glow"] {}
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* avoid layout shift when anchoring */
+    overscroll-behavior-y: contain;
+    overflow-x: hidden;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-display);
+    overflow-x: hidden;
+    position: relative;
+    z-index: 0;
+    touch-action: pan-y;
+  }
+
+  /* Custom cursor only on desktop */
+  @media (hover: hover) and (pointer: fine) {
+    body, a, button { cursor: none; }
+  }
+
+  ::selection {
+    background: hsl(var(--accent) / 0.3);
+    color: hsl(var(--foreground));
+  }
+}
+
+@layer components {
+  .glass {
+    /* use new background-glass token for surface consistency */
+    background: hsla(var(--background-glass));
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid hsla(var(--glass-border));
+  }
+
+  .glass-strong {
+    background: hsla(var(--background-glass));
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+    border: 1px solid hsla(var(--glass-border));
+  }
+
+  .glow {
+    box-shadow: 0 0 40px -10px hsl(var(--glow-color) / 0.4),
+                0 0 80px -20px hsl(var(--glow-color) / 0.2);
+  }
+
+  .glow-text {
+    text-shadow: 0 0 40px hsl(var(--glow-color) / 0.5);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, hsl(var(--foreground)), hsl(var(--muted-foreground)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-accent {
+    background: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--foreground)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* helper utility layers, pulled into BackgroundLayers component now */
+  .grain {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+    opacity: var(--grain-opacity);
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 256px 256px;
+    will-change: opacity, transform;
+  }
+
+  .vignette {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center, transparent 50%, hsl(var(--background)) 100%);
+    will-change: opacity, transform;
+  }
+
+
+  .section-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, hsl(var(--accent) / 0.3), transparent);
+  }
+
+  .editorial-heading {
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 0.9;
+  }
+
+  .font-serif {
+    font-family: var(--font-serif);
+  }
+
+  .font-grotesk {
+    font-family: var(--font-grotesk);
+  }
+}
+
+/* Theme transition */
+*, *::before, *::after {
+  transition: background-color 0.6s ease, color 0.3s ease, border-color 0.4s ease, box-shadow 0.4s ease, filter 0.4s ease;
+}
+
+/* Animated backgrounds */
+@keyframes animatedGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* accent radial glow layer */
+.radial-accent {
+  background: radial-gradient(circle at 30% 30%, hsl(var(--accent) / 0.12) 0%, transparent 60%);
+  will-change: opacity, transform;
+}
+
+/* helpers to toggle animated gradient from JS or theme */
+.animated-gradient {
+  pointer-events: none;
+  background: var(--animated-gradient);
+  background-size: 200% 200%;
+  animation: animatedGradient 30s ease infinite;
+  will-change: background-position;
+}
+
+/* utility classes for background tokens */
+.bg-background-primary { background-color: hsl(var(--background-primary)); }
+.bg-background-secondary { background-color: hsl(var(--background-secondary)); }
+.bg-background-elevated { background-color: hsl(var(--background-elevated)); }
+.bg-background-glass { background: hsla(var(--background-glass)); }
+.bg-background-ambient { background: hsla(var(--background-ambient)); }
+
+
+
+/* Scroll progress */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: hsl(var(--accent));
+  z-index: 10000;
+  transform-origin: left;
+  will-change: transform;
+}
+
+/* Hide scrollbar utility */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* momentum scrolling for overflow containers */
+.overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Mobile performance */
+@media (max-width: 767px) {
+  .glass {
+    --glass-blur: 16px;
+  }
+  .glass-strong {
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

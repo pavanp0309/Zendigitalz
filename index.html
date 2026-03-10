@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- TODO: Set the document title to the name of your application -->
+    <title>Zendigitalz — Digital Authority, Engineered</title>
+    <meta name="description" content="Zendigitalz is an elite digital agency engineering brand authority through strategy, design, and performance-obsessed technology." />
+    <meta name="author" content="Zendigitalz" />
+
+    <meta property="og:title" content="Zendigitalz — Digital Authority, Engineered" />
+    <meta property="og:description" content="Elite digital agency engineering brand authority through strategy, design, and technology." />
+    <meta property="og:type" content="website" />
+    <!-- <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" /> -->
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@Lovable" />
+    <!-- <meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" /> -->
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script>
+      (function() {
+        try {
+          var t = localStorage.getItem('theme');
+          if (t) document.documentElement.setAttribute('data-theme', t);
+          var a = localStorage.getItem('accent');
+          if (a) document.documentElement.setAttribute('data-accent', a);
+          var s = localStorage.getItem('surface');
+          if (s) document.documentElement.setAttribute('data-surface', s);
+          var c = localStorage.getItem('cursor');
+          if (c) document.documentElement.setAttribute('data-cursor', c);
+          var ag = localStorage.getItem('animatedGradient');
+          if (ag) document.documentElement.style.setProperty('--animated-gradient', ag);
+        } catch (e) { console.error(e); }
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
